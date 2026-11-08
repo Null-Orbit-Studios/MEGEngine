@@ -1,21 +1,6 @@
 #include "MEGEngine/Core/Scene.hpp"
 #include "MEGEngine/Core/ScriptedBehaviour.hpp"
 
-template<typename T>
-T& Scene::createEntity(float width, float height) {
-    static_assert(std::is_base_of_v<Entity, T>);
-
-    auto entity = std::make_unique<T>(width, height);
-    T& ref = *entity;
-    _entities.push_back(std::move(entity));
-
-    if (std::is_base_of_v<Camera, T>)
-        _camera = &ref;
-
-    return ref;
-}
-template Camera& Scene::createEntity<Camera>(float width, float height);
-
 const std::vector<std::unique_ptr<Entity>>& Scene::entities() const {
     return _entities;
 }

@@ -9,6 +9,15 @@
 #include "MEGEngine/Core/Light.hpp"
 #include "MEGEngine/Core/Camera.hpp"
 
+/**
+ * For unit tests
+ * 
+ * Forward declared as this class doesn't need any
+ * knowledge of it's implementation or dependency on it
+ */
+namespace Test::Fixtures {
+    class SceneTestFixture;
+}
 
 class ENGINE_API Scene {
 public:
@@ -31,7 +40,17 @@ public:
 
     // Special entity creation for camera type.
     template<typename T>
-    T& createEntity(float width, float height);
+    T& createEntity(float width, float height) {
+        static_assert(std::is_base_of_v<Camera, T>);
+
+        auto entity = std::make_unique<T>(width, height);
+        T& ref = *entity;
+        _entities.push_back(std::move(entity));
+
+        _camera = &ref;
+
+        return ref;
+    }
 
     void update();
 
@@ -45,6 +64,13 @@ private:
     std::vector<std::unique_ptr<Entity>> _entities;
     std::vector<LightData> _lightData;
     Camera* _camera = nullptr;
+
+
+
+    /**
+     * For unit tests
+     */
+    friend Test::Fixtures::SceneTestFixture;
 };
 
 

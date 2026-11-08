@@ -13,7 +13,13 @@ target_link_libraries(MEGEngine_Tests
 )
 target_include_directories(MEGEngine_Tests PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/inc
+)
+
+target_compile_definitions(MEGEngine_Tests PRIVATE
+        DEBUG
+)
+target_compile_options(MEGEngine_Tests PRIVATE
+        -g
 )
 
 add_custom_target(tests
