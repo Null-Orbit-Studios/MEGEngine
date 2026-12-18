@@ -3,6 +3,7 @@
 
 #include <memory>
 #include <vector>
+#include <assert.h>
 
 #include "MEGEngine/Common.hpp"
 #include "MEGEngine/Core/Entity.hpp"
@@ -42,6 +43,7 @@ public:
     template<typename T>
     T& createEntity(float width, float height) {
         static_assert(std::is_base_of_v<Camera, T>);
+        assert(width > 0 && height > 0);
 
         auto entity = std::make_unique<T>(width, height);
         T& ref = *entity;

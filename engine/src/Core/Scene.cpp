@@ -21,7 +21,6 @@ void Scene::update() {
                 script->onUpdate();
             }
         }
-        camera().updateCamMatrix();
     }
 
     // clear and refresh scene light data
@@ -38,5 +37,9 @@ void Scene::update() {
 
             light->clearDirty();
         }
+    }
+    
+    if (_camera) {
+        _camera->updateCamMatrix();
     }
 }

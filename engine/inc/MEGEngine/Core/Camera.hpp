@@ -9,9 +9,9 @@
 class ENGINE_API Camera : public Entity {
 public:
 	Camera(int width, int height);
-	void updateCamMatrix();
+	virtual void updateCamMatrix();
 
-	Mat4 camMatrix() const;
+	virtual Mat4 camMatrix() const;
 
 private:
 	float _width;
